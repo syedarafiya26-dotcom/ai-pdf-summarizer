@@ -11,9 +11,13 @@ st.set_page_config(page_title="AI PDF Summarizer", page_icon="📄", layout="wid
 st.title("📄 Lengthy PDF Summarizer & Q&A")
 
 def get_client():
-    api_key = os.getenv("GOOGLE_API_KEY")
+    api_key = ""
+    if "GOOGLE_API_KEY" in st.secrets:
+        api_key = st.secrets["GOOGLE_API_KEY"].strip()
+    elif os.getenv("GOOGLE_API_KEY"):
+        api_key = os.getenv("GOOGLE_API_KEY").strip()
     if not api_key:
-        st.error("GOOGLE_API_KEY not found in .env file.")
+        st.error("GOOGLE_API_KEY not found.")
         st.stop()
     return genai.Client(api_key=api_key)
 
